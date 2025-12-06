@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Idle RPG</title>
+	<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+	<header class="top-bar">
+		<div>
+			<h1>Idle Ascension</h1>
+			<p class="subtitle">A light take on Idling to Rule the Gods</p>
+		</div>
+		<div class="resources" id="resources">
+			<div><span class="label">Power</span><span id="powerValue">0</span></div>
+			<div><span class="label">Divinity</span><span id="divinityValue">0</span></div>
+		</div>
+	</header>
+
+	<main class="layout">
+		<section class="panel" id="statsPanel">
+			<h2>Stats</h2>
+			<div class="stat-row"><span>Attack</span><span id="attackValue">0</span></div>
+			<div class="stat-row"><span>Defense</span><span id="defenseValue">0</span></div>
+			<div class="stat-row"><span>Speed</span><span id="speedValue">0</span></div>
+
+			<h3>Training</h3>
+			<div class="action-row">
+				<button data-train="attack">Train Attack</button>
+				<span id="attackTrainRate" class="rate">+0/s</span>
+			</div>
+			<div class="action-row">
+				<button data-train="defense">Train Defense</button>
+				<span id="defenseTrainRate" class="rate">+0/s</span>
+			</div>
+			<div class="action-row">
+				<button data-train="speed">Train Speed</button>
+				<span id="speedTrainRate" class="rate">+0/s</span>
+			</div>
+		</section>
+
+		<section class="panel" id="actionsPanel">
+			<h2>Actions</h2>
+			<div class="card">
+				<h3>Combat</h3>
+				<div class="enemy-list" id="enemyList"></div>
+				<button id="fightButton">Start Fight</button>
+				<div class="combat-result" id="combatResult">Pick an enemy to fight.</div>
+			</div>
+
+			<div class="card">
+				<h3>Skills</h3>
+				<button id="skillFocus">Focus (boost training)</button>
+				<div id="skillStatus" class="small-text">Ready</div>
+			</div>
+		</section>
+
+		<section class="panel" id="upgradesPanel">
+			<h2>Upgrades</h2>
+			<div id="upgradeList" class="upgrade-list"></div>
+
+			<h3>Persistence</h3>
+			<div class="action-row">
+				<button id="saveButton">Save</button>
+				<button id="loadButton">Load</button>
+			</div>
+			<div id="saveStatus" class="small-text">Unsaved</div>
+
+			<h3>Settings</h3>
+			<div class="settings-grid">
+				<label>Tick speed
+					<select id="tickSpeed">
+						<option value="500">0.5s</option>
+						<option value="1000" selected>1s</option>
+						<option value="2000">2s</option>
+					</select>
+				</label>
+				<label>Autosave
+					<input type="checkbox" id="autosaveToggle" checked />
+				</label>
+				<label>Log size
+					<input type="number" id="logLimit" value="50" min="10" max="200" />
+				</label>
+			</div>
+
+			<h3>Log</h3>
+			<div id="log" class="log"></div>
+		</section>
+	</main>
+
+	<script src="../js/stats.js"></script>
+	<script src="../js/combat.js"></script>
+	<script src="../js/skills.js"></script>
+	<script src="../js/upgrades.js"></script>
+	<script src="../js/saveLoad.js"></script>
+	<script src="../js/main.js"></script>
+</body>
+</html>
